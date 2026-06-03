@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    收费规则 MyBatis 映射文件
+    
+    功能说明：
+    - 定义 FeeRule 实体类与数据库表的映射关系
+    - 定义 SQL 语句，实现收费规则的查询和更新
+    
+    对应的 Mapper 接口：com.gt.base.learn.mapper.FeeRuleMapper
+-->
+<mapper namespace="com.gt.base.learn.mapper.FeeRuleMapper">
+
+    <!-- 
+        结果映射：将数据库列名映射到 Java 对象属性
+    -->
+    <resultMap id="FeeRuleResult" type="com.gt.base.learn.model.FeeRule">
+        <id property="id" column="id"/>                        <!-- 主键映射 -->
+        <result property="startHour" column="start_hour"/>      <!-- 开始小时 -->
+        <result property="endHour" column="end_hour"/>          <!-- 结束小时 -->
+        <result property="feePerHour" column="fee_per_hour"/>   <!-- 每小时费率 -->
+        <result property="description" column="description"/>   <!-- 规则描述 -->
+    </resultMap>
+
+    <!-- 
+        更新收费规则
+        根据规则 ID 更新规则信息
+    -->
+    <update id="update" parameterType="com.gt.base.learn.model.FeeRule">
+        UPDATE fee_rule
+        SET start_hour = #{startHour},
+            end_hour = #{endHour},
+            fee_per_hour = #{feePerHour},
+            description = #{description}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 
+        根据 ID 查询收费规则
+    -->
+    <select id="findById" resultMap="FeeRuleResult">
+        SELECT * FROM fee_rule WHERE id = #{id}
+    </select>
+
+    <!-- 
+        查询所有收费规则
+        按开始时间排序
+    -->
+    <select id="findAll" resultMap="FeeRuleResult">
+        SELECT * FROM fee_rule ORDER BY start_hour
+    </select>
+
+</mapper>

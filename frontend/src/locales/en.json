@@ -1,0 +1,66 @@
+{
+  "nav": {
+    "home": "Home",
+    "records": "Records",
+    "feeRules": "Fee Rules"
+  },
+  "recognition": {
+    "title": "License Plate Recognition",
+    "entry": "Vehicle Entry",
+    "exit": "Vehicle Exit",
+    "uploadEntry": "Upload Entry Plate Image",
+    "uploadExit": "Upload Exit Plate Image",
+    "selectFile": "Select File",
+    "manualInput": "Or enter plate number manually",
+    "placeholder": "Enter plate number, e.g.: A12345",
+    "confirmEntry": "Confirm Entry",
+    "confirmExit": "Confirm Exit",
+    "recognizing": "Recognizing...",
+    "processing": "Processing...",
+    "reset": "Reset",
+    "selectImage": "Please select a plate image first",
+    "selectImageOrInput": "Please upload a plate image or enter plate number",
+    "requestFailed": "Request failed, please ensure backend service is running",
+    "success": "Success",
+    "failed": "Failed",
+    "plateNumber": "Plate Number",
+    "entryTime": "Entry Time",
+    "exitTime": "Exit Time",
+    "duration": "Duration",
+    "fee": "Fee",
+    "recordId": "Record ID"
+  },
+  "records": {
+    "title": "Parking Records",
+    "plateNumber": "Plate Number",
+    "entryTime": "Entry Time",
+    "exitTime": "Exit Time",
+    "duration": "Duration",
+    "fee": "Fee",
+    "status": "Status",
+    "parking": "Parking",
+    "completed": "Completed",
+    "noRecords": "No parking records",
+    "loading": "Loading..."
+  },
+  "feeRules": {
+    "title": "Fee Rules",
+    "firstHour": "First Hour Fee",
+    "additionalHour": "Additional Hour Fee",
+    "dailyMax": "Daily Maximum",
+    "freeMinutes": "Free Minutes",
+    "save": "Save",
+    "saving": "Saving...",
+    "saveSuccess": "Saved successfully",
+    "saveFailed": "Save failed",
+    "loading": "Loading..."
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "language": "Language"
+  }
+}

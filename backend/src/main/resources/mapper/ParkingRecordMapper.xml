@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    停车记录 MyBatis 映射文件
+    
+    功能说明：
+    - 定义 ParkingRecord 实体类与数据库表的映射关系
+    - 定义 SQL 语句，实现 CRUD 操作
+    
+    对应的 Mapper 接口：com.gt.base.learn.mapper.ParkingRecordMapper
+-->
+<mapper namespace="com.gt.base.learn.mapper.ParkingRecordMapper">
+
+    <!-- 
+        结果映射：将数据库列名映射到 Java 对象属性
+        数据库使用下划线命名（如 plate_number）
+        Java 使用驼峰命名（如 plateNumber）
+    -->
+    <resultMap id="ParkingRecordResult" type="com.gt.base.learn.model.ParkingRecord">
+        <id property="id" column="id"/>                        <!-- 主键映射 -->
+        <result property="plateNumber" column="plate_number"/>  <!-- 车牌号码 -->
+        <result property="entryTime" column="entry_time" typeHandler="com.gt.base.learn.config.SqliteLocalDateTimeTypeHandler"/>      <!-- 进场时间 -->
+        <result property="exitTime" column="exit_time" typeHandler="com.gt.base.learn.config.SqliteLocalDateTimeTypeHandler"/>        <!-- 出场时间 -->
+        <result property="entryImage" column="entry_image"/>    <!-- 进场图片 -->
+        <result property="exitImage" column="exit_image"/>      <!-- 出场图片 -->
+        <result property="durationMinutes" column="duration_minutes"/> <!-- 停车时长 -->
+        <result property="fee" column="fee"/>                   <!-- 停车费用 -->
+        <result property="status" column="status"/>             <!-- 记录状态 -->
+    </resultMap>
+
+    <!-- 
+        插入停车记录
+        用于车辆进场时创建新记录
+        
+        useGeneratedKeys="true"：使用数据库自动生成的主键
+        keyProperty="id"：将生成的主键值设置到对象的 id 属性
+    -->
+    <insert id="insert" parameterType="com.gt.base.learn.model.ParkingRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO parking_record (plate_number, entry_time, entry_image, status)
+        VALUES (#{plateNumber}, #{entryTime}, #{entryImage}, #{status})
+    </insert>
+
+    <!-- 
+        更新停车记录
+        用于车辆出场时更新出场时间、费用等信息
+    -->
+    <update id="update" parameterType="com.gt.base.learn.model.ParkingRecord">
+        UPDATE parking_record
+        SET exit_time = #{exitTime},
+            exit_image = #{exitImage},
+            duration_minutes = #{durationMinutes},
+            fee = #{fee},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 
+        根据 ID 查询停车记录
+    -->
+    <select id="findById" resultMap="ParkingRecordResult">
+        SELECT * FROM parking_record WHERE id = #{id}
+    </select>
+
+    <!-- 
+        根据车牌号和状态查询停车记录
+        主要用于查询车辆是否在场（status = 'PARKED'）
+    -->
+    <select id="findByPlateNumberAndStatus" resultMap="ParkingRecordResult">
+        SELECT * FROM parking_record WHERE plate_number = #{plateNumber} AND status = #{status}
+    </select>
+
+    <!-- 
+        查询所有停车记录
+        按进场时间倒序排列（最新的在前）
+    -->
+    <select id="findAll" resultMap="ParkingRecordResult">
+        SELECT * FROM parking_record ORDER BY entry_time DESC
+    </select>
+
+    <!-- 
+        根据车牌号查询停车记录
+        返回该车牌的所有历史记录
+    -->
+    <select id="findByPlateNumber" resultMap="ParkingRecordResult">
+        SELECT * FROM parking_record WHERE plate_number = #{plateNumber} ORDER BY entry_time DESC
+    </select>
+
+    <!-- 
+        根据状态查询停车记录
+        如查询所有在场车辆（status = 'PARKED'）
+    -->
+    <select id="findByStatus" resultMap="ParkingRecordResult">
+        SELECT * FROM parking_record WHERE status = #{status} ORDER BY entry_time DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,66 @@
+{
+  "nav": {
+    "home": "首页",
+    "records": "停车记录",
+    "feeRules": "收费规则"
+  },
+  "recognition": {
+    "title": "车牌识别系统",
+    "entry": "车辆进场",
+    "exit": "车辆出场",
+    "uploadEntry": "上传进场车牌图片",
+    "uploadExit": "上传出场车牌图片",
+    "selectFile": "选择文件",
+    "manualInput": "或手动输入车牌号",
+    "placeholder": "请输入车牌号，如：京A12345",
+    "confirmEntry": "确认进场",
+    "confirmExit": "确认出场",
+    "recognizing": "识别中...",
+    "processing": "处理中...",
+    "reset": "重置",
+    "selectImage": "请先选择车牌图片",
+    "selectImageOrInput": "请上传车牌图片或手动输入车牌号",
+    "requestFailed": "请求失败，请确保后端服务已启动",
+    "success": "处理成功",
+    "failed": "处理失败",
+    "plateNumber": "车牌号码",
+    "entryTime": "进场时间",
+    "exitTime": "出场时间",
+    "duration": "停车时长",
+    "fee": "应收费用",
+    "recordId": "记录编号"
+  },
+  "records": {
+    "title": "停车记录",
+    "plateNumber": "车牌号码",
+    "entryTime": "进场时间",
+    "exitTime": "出场时间",
+    "duration": "停车时长",
+    "fee": "费用",
+    "status": "状态",
+    "parking": "停车中",
+    "completed": "已出场",
+    "noRecords": "暂无停车记录",
+    "loading": "加载中..."
+  },
+  "feeRules": {
+    "title": "收费规则",
+    "firstHour": "首小时费用",
+    "additionalHour": "超出每小时费用",
+    "dailyMax": "每日最高费用",
+    "freeMinutes": "免费时长(分钟)",
+    "save": "保存",
+    "saving": "保存中...",
+    "saveSuccess": "保存成功",
+    "saveFailed": "保存失败",
+    "loading": "加载中..."
+  },
+  "common": {
+    "loading": "加载中...",
+    "error": "错误",
+    "success": "成功",
+    "confirm": "确认",
+    "cancel": "取消",
+    "language": "语言"
+  }
+}

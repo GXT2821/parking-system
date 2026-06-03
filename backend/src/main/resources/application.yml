@@ -1,0 +1,39 @@
+# ============================================================
+# 车牌识别停车场收费系统 - 主配置文件
+# ============================================================
+
+# 服务器配置
+server:
+  port: 8080  # 应用端口号
+
+# Spring 应用配置
+spring:
+  application:
+    name: backend  # 应用名称
+  servlet:
+    multipart:
+      max-file-size: 10MB        # 单个文件最大大小
+      max-request-size: 10MB     # 请求最大大小
+      file-size-threshold: 10MB  # 超过阈值才写临时文件，设为与max相同则全部存内存
+
+# MyBatis 配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml        # Mapper XML 文件位置
+  type-aliases-package: com.gt.base.learn.model   # 实体类包路径
+  type-handlers-package: com.gt.base.learn.config # 自定义类型处理器
+  configuration:
+    map-underscore-to-camel-case: true  # 开启驼峰命名转换（如 plate_number -> plateNumber）
+
+# OCR服务配置
+ocr:
+  service:
+    url: http://${OCR_SERVER_HOST:localhost}:${OCR_SERVER_PORT:8501}  # OCR服务地址，通过环境变量配置
+    timeout: 30000                    # 连接超时时间(毫秒)
+
+# 日志配置
+logging:
+  level:
+    com.gt.base.learn: DEBUG    # 应用日志级别
+    org.springframework: INFO   # Spring 框架日志级别
+  file:
+    name: logs/app.log          # 日志文件路径
